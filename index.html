@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuel Keyword Research — Asia &amp; MENA Focus | Wego Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0f1117; color: #e0e0e8; font-family: 'Inter', sans-serif; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  /* Header */
+  .header { text-align: center; padding: 48px 0 36px; }
+  .header .badge { display: inline-block; background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; }
+  .header h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #f97316, #facc15); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .header .subtitle { color: #8b8fa3; font-size: 14px; }
+
+  /* Stats Row */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0; }
+  .stat-card { background: #1a1d2e; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #2a2d3e; }
+  .stat-card .number { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #f97316, #facc15); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-card .label { font-size: 11px; color: #8b8fa3; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* Section Cards */
+  .card { background: #1a1d2e; border-radius: 14px; padding: 28px; margin-bottom: 20px; border: 1px solid #2a2d3e; }
+  .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+  .card h3 { font-size: 15px; font-weight: 600; color: #facc15; margin: 18px 0 10px; }
+  .card p { color: #b0b4c8; font-size: 14px; margin-bottom: 10px; }
+
+  /* News Context */
+  .news-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2a2d3e; }
+  .news-item:last-child { border-bottom: none; }
+  .news-dot { width: 8px; height: 8px; border-radius: 50%; background: #f97316; margin-top: 7px; flex-shrink: 0; }
+  .news-dot.red { background: #ef4444; }
+  .news-dot.yellow { background: #facc15; }
+  .news-dot.blue { background: #3b82f6; }
+  .news-text { font-size: 13.5px; color: #c0c4d8; }
+  .news-text strong { color: #fff; font-weight: 600; }
+
+  /* Keyword Table */
+  .kw-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .kw-table thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #6b7094; padding: 10px 12px; border-bottom: 2px solid #2a2d3e; }
+  .kw-table tbody tr { border-bottom: 1px solid #1e2136; transition: background 0.15s; }
+  .kw-table tbody tr:hover { background: #22253a; }
+  .kw-table td { padding: 11px 12px; font-size: 13.5px; }
+  .kw-table .kw-name { color: #fff; font-weight: 500; }
+  .kw-table .growth { font-weight: 700; }
+  .growth.breakout { color: #ef4444; }
+  .growth.high { color: #f97316; }
+  .growth.moderate { color: #facc15; }
+  .growth.emerging { color: #3b82f6; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .tag.sg { background: #1e3a5f; color: #60a5fa; }
+  .tag.in { background: #3b1f0b; color: #fb923c; }
+  .tag.id { background: #1a3320; color: #4ade80; }
+  .tag.ae { background: #3b1a3b; color: #e879f9; }
+  .tag.sa { background: #3b2e1a; color: #fbbf24; }
+  .tag.asia { background: #2a1a3b; color: #c084fc; }
+  .tag.global { background: #1a2a2a; color: #5eead4; }
+
+  /* Cluster Section */
+  .cluster { background: #161929; border-radius: 10px; padding: 18px; margin-bottom: 14px; border-left: 3px solid #f97316; }
+  .cluster-title { font-size: 14px; font-weight: 700; color: #facc15; margin-bottom: 6px; }
+  .cluster-kws { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cluster-kw { background: #22253a; color: #c0c4d8; font-size: 12px; padding: 4px 10px; border-radius: 6px; }
+  .cluster-angle { font-size: 12.5px; color: #8b8fa3; margin-top: 8px; }
+
+  /* Alert Banner */
+  .alert-banner { background: linear-gradient(135deg, #7f1d1d, #450a0a); border: 1px solid #991b1b; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+  .alert-banner .alert-title { font-size: 14px; font-weight: 700; color: #fca5a5; margin-bottom: 6px; }
+  .alert-banner p { font-size: 13px; color: #fecaca; }
+
+  /* Region Signals */
+  .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+  .region-card { background: #161929; border-radius: 10px; padding: 16px; border: 1px solid #2a2d3e; }
+  .region-card .flag { font-size: 24px; margin-bottom: 6px; }
+  .region-card .country { font-size: 13px; font-weight: 700; color: #fff; }
+  .region-card .signal { font-size: 12px; color: #8b8fa3; margin-top: 4px; }
+  .region-card .signal strong { color: #facc15; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 32px 0 0; color: #4a4e68; font-size: 11px; }
+
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .header h1 { font-size: 24px; }
+    .region-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">Google Trends Intelligence</div>
+    <h1>Jet Fuel &amp; Fuel Surcharge Keywords</h1>
+    <div class="subtitle">Asia &amp; MENA Focus &mdash; Wego Blog Content Opportunities &mdash; April 7, 2026</div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="number">28</div>
+      <div class="label">Keywords Found</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">9</div>
+      <div class="label">Breakout Signals</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">5</div>
+      <div class="label">Markets Scanned</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">6</div>
+      <div class="label">Content Clusters</div>
+    </div>
+  </div>
+
+  <!-- Alert Banner -->
+  <div class="alert-banner">
+    <div class="alert-title">Fuel Crisis Intensifying Across Asia</div>
+    <p>Jet A-1 prices at $220&ndash;230/bbl in Singapore. Indonesia raised jet fuel surcharge from 10% to 38%. Indian carriers (IndiGo, Air India, SpiceJet, Akasa) all imposed fuel surcharges in March. AirAsia X cutting routes and tripling fares on some sectors. Cathay Pacific fuel surcharges up 34% from April 1. This is a first-mover content window for Wego.</p>
+  </div>
+
+  <!-- News Context -->
+  <div class="card">
+    <h2>Asia Fuel Crisis &mdash; News Context</h2>
+    <div class="news-item">
+      <div class="news-dot red"></div>
+      <div class="news-text"><strong>Indonesia:</strong> Government raised jet fuel surcharge from 10% to 38%. Base ticket prices up 9&ndash;13%. Government providing 1.3T rupiah/month subsidy to cushion impact. "Harga avtur" (jet fuel price) trending with Breakout queries in Papua, Kalimantan, Yogyakarta.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-dot red"></div>
+      <div class="news-text"><strong>India:</strong> ATF represents ~40% of Indian airline costs. IndiGo, Air India, SpiceJet, and Akasa all added fuel surcharges between March 12&ndash;14. "IndiGo fuel surcharge" rising +170% on Google Trends. UAE-India fares surged to Dh3,300 one-way (normally Dh1,050&ndash;1,900). Delhi is #1 sub-region for "fuel surcharge" queries.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-dot"></div>
+      <div class="news-text"><strong>Singapore:</strong> Jet A-1 at $220&ndash;230/bbl. SIA and Scoot suspended some Middle East services. SAF (Sustainable Aviation Fuel) levy delayed to October 2026. Singapore is #1 globally for "jet fuel prices" and "fuel surcharge flights" search interest. "Airline flight cancellations jet fuel" is Breakout; "jet fuel price chart" up +150%.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-dot yellow"></div>
+      <div class="news-text"><strong>Southeast Asia:</strong> AirAsia X raising prices and cutting routes on long-haul sectors. Fares tripling on some routes. 56 flights cancelled as jet fuel hit $200/bbl mark. Vietnam carriers suspending select routes.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-dot blue"></div>
+      <div class="news-text"><strong>UAE/MENA:</strong> Dubai is #1 sub-region for "fuel surcharge" in UAE. Fuel cost pass-through visible in surging UAE&ndash;India corridor fares. Cathay Pacific fuel surcharges up 34% from April 1, reviewed every 2 weeks. Low local search volume in Saudi Arabia for fuel terms in both English and Arabic.</div>
+    </div>
+  </div>
+
+  <!-- Region Signals -->
+  <div class="card">
+    <h2>Market Signal Strength</h2>
+    <div class="region-grid">
+      <div class="region-card">
+        <div class="flag">&#127480;&#127468;</div>
+        <div class="country">Singapore</div>
+        <div class="signal"><strong>#1 globally</strong> for "jet fuel prices" &amp; "fuel surcharge flights". Breakout + 150% growth queries.</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">&#127470;&#127475;</div>
+        <div class="country">India</div>
+        <div class="signal">Delhi #1 sub-region. <strong>"IndiGo fuel surcharge" +170%</strong>. All 4 major carriers added surcharges.</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">&#127470;&#127465;</div>
+        <div class="country">Indonesia</div>
+        <div class="signal"><strong>8 rising queries</strong> for "harga avtur". 3 Breakout signals. Surcharge jumped 10% &rarr; 38%.</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">&#127462;&#127466;</div>
+        <div class="country">UAE</div>
+        <div class="signal">Dubai #1 for "fuel surcharge". <strong>Score 69</strong> for "fuel prices flights" worldwide. Key transit hub.</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">&#127469;&#127472;</div>
+        <div class="country">Hong Kong</div>
+        <div class="signal">Cathay Pacific surcharges <strong>+34%</strong> from Apr 1. Reviews every 2 weeks. High traveller impact.</div>
+      </div>
+      <div class="region-card">
+        <div class="flag">&#127480;&#127462;</div>
+        <div class="country">Saudi Arabia</div>
+        <div class="signal">Low direct search volume. Riyadh &amp; Mecca show some interest. <strong>Opportunity for Arabic content.</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Summary -->
+  <div class="card">
+    <h2>Executive Summary</h2>
+    <p>The 2026 jet fuel crisis is hitting Asia and the Middle East harder than any other region. Singapore leads globally in search interest for fuel price and fuel surcharge queries, driven by the city-state's role as the region's jet fuel pricing benchmark. India is the most explosive market, with four carriers simultaneously adding surcharges and Delhi dominating sub-regional search interest. Indonesia shows the strongest local-language signal, with "harga avtur" (jet fuel price) generating 8 rising queries including 3 Breakout terms &mdash; a direct result of the government raising jet fuel surcharge from 10% to 38%.</p>
+    <p>The content opportunity for Wego is clear: fuel surcharge explainers (by airline and by country), fare impact calculators, route-specific guides for the most affected corridors (UAE&ndash;India, intra-ASEAN, Hong Kong long-haul), and Indonesian-language content on avtur pricing. The window is now &mdash; most competitors have not yet produced comprehensive, SEO-optimized content on these Asia-specific angles.</p>
+  </div>
+
+  <!-- Prioritized Keyword Table -->
+  <div class="card">
+    <h2>Prioritized Keywords</h2>
+    <table class="kw-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Keyword</th>
+          <th>Growth</th>
+          <th>Source</th>
+          <th>Market</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Breakout tier -->
+        <tr>
+          <td>1</td>
+          <td class="kw-name">airline flight cancellations jet fuel</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends SG</td>
+          <td><span class="tag sg">SG</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="kw-name">apa itu avtur</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="kw-name">harga avtur pertamina hari ini</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="kw-name">traveloka (fuel surcharge context)</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="kw-name">emergency fuel surcharge</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="kw-name">fuel surcharge flights</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends WW</td>
+          <td><span class="tag sg">SG #1</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="kw-name">jet fuel prices today</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends WW</td>
+          <td><span class="tag asia">Asia</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="kw-name">jet fuel price per gallon today</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends WW</td>
+          <td><span class="tag global">Global</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="kw-name">fuel prices flights</td>
+          <td class="growth breakout">Breakout</td>
+          <td>Trends WW</td>
+          <td><span class="tag ae">UAE 69</span></td>
+        </tr>
+        <!-- High growth tier -->
+        <tr>
+          <td>10</td>
+          <td class="kw-name">kenaikan harga avtur</td>
+          <td class="growth high">+190%</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="kw-name">indigo fuel surcharge</td>
+          <td class="growth high">+170%</td>
+          <td>Trends IN</td>
+          <td><span class="tag in">IN</span></td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="kw-name">jet fuel price chart</td>
+          <td class="growth high">+150%</td>
+          <td>Trends SG</td>
+          <td><span class="tag sg">SG</span></td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="kw-name">harga avtur naik</td>
+          <td class="growth high">+110%</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="kw-name">avtur naik</td>
+          <td class="growth high">+100%</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <!-- Moderate growth tier -->
+        <tr>
+          <td>15</td>
+          <td class="kw-name">fuel surcharge adalah</td>
+          <td class="growth moderate">+80%</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td class="kw-name">harga tiket pesawat naik</td>
+          <td class="growth moderate">+80%</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td class="kw-name">avtur adalah</td>
+          <td class="growth moderate">+70%</td>
+          <td>Trends ID</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <!-- News-derived high-opportunity keywords -->
+        <tr>
+          <td>18</td>
+          <td class="kw-name">singapore airlines fuel surcharge 2026</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + SG signal</td>
+          <td><span class="tag sg">SG</span></td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td class="kw-name">cathay pacific fuel surcharge 2026</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + HK signal</td>
+          <td><span class="tag asia">Asia</span></td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td class="kw-name">air india fuel surcharge</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + IN signal</td>
+          <td><span class="tag in">IN</span></td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td class="kw-name">spicejet fuel surcharge</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + IN signal</td>
+          <td><span class="tag in">IN</span></td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td class="kw-name">airasia fuel surcharge 2026</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + SE Asia</td>
+          <td><span class="tag asia">Asia</span></td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td class="kw-name">asia jet fuel crisis</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News aggregate</td>
+          <td><span class="tag asia">Asia</span></td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td class="kw-name">indonesia jet fuel surcharge</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + ID signal</td>
+          <td><span class="tag id">ID</span></td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td class="kw-name">dubai fuel prices flights</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + AE signal</td>
+          <td><span class="tag ae">UAE</span></td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td class="kw-name">jet fuel price singapore</td>
+          <td class="growth emerging">News-derived</td>
+          <td>SG benchmark</td>
+          <td><span class="tag sg">SG</span></td>
+        </tr>
+        <tr>
+          <td>27</td>
+          <td class="kw-name">sustainable aviation fuel levy</td>
+          <td class="growth emerging">News-derived</td>
+          <td>News + policy</td>
+          <td><span class="tag sg">SG</span></td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td class="kw-name">strait of hormuz fuel impact flights</td>
+          <td class="growth emerging">News-derived</td>
+          <td>Geopolitical</td>
+          <td><span class="tag ae">MENA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Thematic Clusters -->
+  <div class="card">
+    <h2>Thematic Content Clusters</h2>
+
+    <div class="cluster" style="border-left-color: #ef4444;">
+      <div class="cluster-title">1. Airline-Specific Fuel Surcharge Guides</div>
+      <div class="cluster-kws">
+        <span class="cluster-kw">indigo fuel surcharge</span>
+        <span class="cluster-kw">air india fuel surcharge</span>
+        <span class="cluster-kw">spicejet fuel surcharge</span>
+        <span class="cluster-kw">singapore airlines fuel surcharge 2026</span>
+        <span class="cluster-kw">cathay pacific fuel surcharge 2026</span>
+        <span class="cluster-kw">airasia fuel surcharge 2026</span>
+      </div>
+      <div class="cluster-angle">Content angle: Individual explainer articles for each carrier. Cover surcharge amounts, effective dates, affected routes, how to check surcharge on booking. High-intent, low-competition SEO play.</div>
+    </div>
+
+    <div class="cluster" style="border-left-color: #f97316;">
+      <div class="cluster-title">2. Indonesia Avtur / Fuel Price Content (Bahasa)</div>
+      <div class="cluster-kws">
+        <span class="cluster-kw">harga avtur pertamina hari ini</span>
+        <span class="cluster-kw">kenaikan harga avtur</span>
+        <span class="cluster-kw">harga avtur naik</span>
+        <span class="cluster-kw">avtur naik</span>
+        <span class="cluster-kw">apa itu avtur</span>
+        <span class="cluster-kw">avtur adalah</span>
+        <span class="cluster-kw">fuel surcharge adalah</span>
+        <span class="cluster-kw">harga tiket pesawat naik</span>
+        <span class="cluster-kw">emergency fuel surcharge</span>
+        <span class="cluster-kw">indonesia jet fuel surcharge</span>
+      </div>
+      <div class="cluster-angle">Content angle: Bahasa Indonesia explainer on why plane tickets are rising (avtur prices + 38% surcharge), what Pertamina avtur prices mean for travellers, and a "fuel surcharge adalah" educational piece. This cluster has the most Breakout signals of any market.</div>
+    </div>
+
+    <div class="cluster" style="border-left-color: #facc15;">
+      <div class="cluster-title">3. Jet Fuel Price Trackers &amp; Charts</div>
+      <div class="cluster-kws">
+        <span class="cluster-kw">jet fuel price chart</span>
+        <span class="cluster-kw">jet fuel prices today</span>
+        <span class="cluster-kw">jet fuel price per gallon today</span>
+        <span class="cluster-kw">jet fuel price singapore</span>
+        <span class="cluster-kw">fuel prices flights</span>
+      </div>
+      <div class="cluster-angle">Content angle: Evergreen "jet fuel price tracker" page with Asia benchmark (Singapore Platts). Update weekly. Targets informational intent searchers &mdash; high volume, good for building topical authority.</div>
+    </div>
+
+    <div class="cluster" style="border-left-color: #3b82f6;">
+      <div class="cluster-title">4. Fuel Surcharge Impact on Flight Prices</div>
+      <div class="cluster-kws">
+        <span class="cluster-kw">fuel surcharge flights</span>
+        <span class="cluster-kw">airline flight cancellations jet fuel</span>
+        <span class="cluster-kw">dubai fuel prices flights</span>
+        <span class="cluster-kw">asia jet fuel crisis</span>
+      </div>
+      <div class="cluster-angle">Content angle: "How the 2026 fuel crisis is affecting flight prices in Asia" overview piece. Cover fare increases by corridor (UAE&ndash;India up 80%+, intra-ASEAN tripling on some routes). Link to individual airline guides from Cluster 1.</div>
+    </div>
+
+    <div class="cluster" style="border-left-color: #8b5cf6;">
+      <div class="cluster-title">5. Geopolitical &amp; Policy Angles</div>
+      <div class="cluster-kws">
+        <span class="cluster-kw">strait of hormuz fuel impact flights</span>
+        <span class="cluster-kw">sustainable aviation fuel levy</span>
+      </div>
+      <div class="cluster-angle">Content angle: Deeper explainer on why fuel prices are high &mdash; Strait of Hormuz disruptions, OPEC+ dynamics, Singapore SAF levy delayed to Oct 2026. Positions Wego as thought leader, earns backlinks.</div>
+    </div>
+
+    <div class="cluster" style="border-left-color: #10b981;">
+      <div class="cluster-title">6. India Fuel Surcharge Corridor Content</div>
+      <div class="cluster-kws">
+        <span class="cluster-kw">indigo fuel surcharge</span>
+        <span class="cluster-kw">air india fuel surcharge</span>
+        <span class="cluster-kw">spicejet fuel surcharge</span>
+        <span class="cluster-kw">dubai fuel prices flights</span>
+      </div>
+      <div class="cluster-angle">Content angle: UAE&ndash;India corridor fare guide &mdash; Dh3,300 one-way vs normal Dh1,050&ndash;1,900. Tips for finding cheaper alternatives. Links to Wego fare search. Directly monetizable for Wego's core GCC&ndash;India audience.</div>
+    </div>
+  </div>
+
+  <!-- Recommended Content Calendar -->
+  <div class="card">
+    <h2>Recommended Content Priority</h2>
+    <h3>Publish This Week (Highest Urgency)</h3>
+    <p><strong>1.</strong> "Indonesia Jet Fuel Surcharge 2026: Why Your Tiket Pesawat Is Getting More Expensive" (Bahasa) &mdash; targets 10 keywords from Cluster 2, 3 Breakout signals</p>
+    <p><strong>2.</strong> "IndiGo / Air India Fuel Surcharge Guide" &mdash; targets +170% rising query, Delhi #1 sub-region</p>
+    <p><strong>3.</strong> "How the 2026 Fuel Crisis Is Affecting Flight Prices Across Asia" &mdash; pillar article linking all clusters</p>
+    <h3>Publish Next Week</h3>
+    <p><strong>4.</strong> "Singapore Airlines Fuel Surcharge 2026: What You Need to Know" &mdash; SG is #1 global market for these queries</p>
+    <p><strong>5.</strong> "Cathay Pacific Fuel Surcharge April 2026" &mdash; 34% increase, reviewed biweekly</p>
+    <p><strong>6.</strong> "Jet Fuel Price Tracker: Asia Benchmark" &mdash; evergreen, weekly-updated reference page</p>
+    <h3>Publish Within 2 Weeks</h3>
+    <p><strong>7.</strong> "AirAsia Fuel Surcharge &amp; Route Cuts 2026" &mdash; SE Asia budget traveller audience</p>
+    <p><strong>8.</strong> "UAE to India Flights: Why Fares Have Doubled &amp; How to Find Deals" &mdash; directly monetizable</p>
+    <p><strong>9.</strong> "Why Is Jet Fuel So Expensive? The Strait of Hormuz Effect on Flights" &mdash; thought leadership</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Generated by Wego AI &mdash; Google Trends Research Skill &mdash; April 7, 2026</p>
+    <p>Data sources: Google Trends (7-day, geo-filtered: SG, IN, ID, AE, SA + Worldwide), web news scan</p>
+  </div>
+
+</div>
+</body>
+</html>
